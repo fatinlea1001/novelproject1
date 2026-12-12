@@ -36,3 +36,8 @@
 .story .bubble.fiora{margin-right:auto;margin-left:5px;background:#f4d9df;color:#513a2b;border-bottom-left-radius:3px}
 .story .bubble.fiora:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 .story .bubble.fiora.message:after{display:none}
+
+/* Aiden: soft lavender, left-aligned supporting-character dialogue. */
+.story .bubble.aiden{margin-right:auto;margin-left:5px;background:#e6ddf4;color:#513a2b;border-bottom-left-radius:3px}
+.story .bubble.aiden:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.story .bubble.aiden.message:after{display:none}
