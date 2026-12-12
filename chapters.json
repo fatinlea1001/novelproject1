@@ -22,5 +22,11 @@
     "n": 4,
     "title": "Beyond the Bakery",
     "file": "chapters/chapter-04.json"
+  },
+  {
+    "id": "chapter-5",
+    "n": 5,
+    "title": "A Change of Scenery",
+    "file": "chapters/chapter-05.json"
   }
 ]
