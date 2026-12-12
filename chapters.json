@@ -34,5 +34,11 @@
     "n": 6,
     "title": "A Different Frequency",
     "file": "chapters/chapter-06.json"
+  },
+  {
+    "id": "chapter-7",
+    "n": 7,
+    "title": "An Unexpected Reception",
+    "file": "chapters/chapter-07.json"
   }
 ]
