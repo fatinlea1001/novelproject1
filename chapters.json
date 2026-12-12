@@ -1,0 +1,20 @@
+[
+  {
+    "id": "chapter-1",
+    "n": 1,
+    "title": "Chocolate Cake and a Broken Elevator",
+    "file": "chapters/chapter-01.json"
+  },
+  {
+    "id": "chapter-2",
+    "n": 2,
+    "title": "A Matter of Good Taste",
+    "file": "chapters/chapter-02.json"
+  },
+  {
+    "id": "chapter-3",
+    "n": 3,
+    "title": "Pastries and Other Forms of Payment",
+    "file": "chapters/chapter-03.json"
+  }
+]
