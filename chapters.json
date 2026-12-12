@@ -16,5 +16,11 @@
     "n": 3,
     "title": "Pastries and Other Forms of Payment",
     "file": "chapters/chapter-03.json"
+  },
+  {
+    "id": "chapter-4",
+    "n": 4,
+    "title": "Beyond the Bakery",
+    "file": "chapters/chapter-04.json"
   }
 ]
