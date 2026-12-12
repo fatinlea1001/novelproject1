@@ -28,5 +28,11 @@
     "n": 5,
     "title": "A Change of Scenery",
     "file": "chapters/chapter-05.json"
+  },
+  {
+    "id": "chapter-6",
+    "n": 6,
+    "title": "A Different Frequency",
+    "file": "chapters/chapter-06.json"
   }
 ]
