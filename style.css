@@ -31,3 +31,8 @@
 .font-setup p{margin:0 0 10px}.font-setup a{text-decoration:underline;text-underline-offset:2px}
 .font-setup label{display:block;margin-top:12px;font-weight:600}.font-setup input{display:block;width:100%;max-width:100%;font-size:12px;margin:6px 0;color:var(--ink)}
 .font-setup .font-status{display:block;min-height:1.2em;font-size:11px;font-weight:400}.font-setup .font-status.ready{color:#45633d}
+
+/* Fiora: soft pink, left-aligned supporting-character dialogue. */
+.story .bubble.fiora{margin-right:auto;margin-left:5px;background:#f4d9df;color:#513a2b;border-bottom-left-radius:3px}
+.story .bubble.fiora:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.story .bubble.fiora.message:after{display:none}
