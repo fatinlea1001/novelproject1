@@ -41,3 +41,12 @@
 .story .bubble.aiden{margin-right:auto;margin-left:5px;background:#e6ddf4;color:#513a2b;border-bottom-left-radius:3px}
 .story .bubble.aiden:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 .story .bubble.aiden.message:after{display:none}
+
+/* Optional closing section: Léo's first-person narration. */
+.story .leo-pov{background:#e5d5c4;border:1px solid #d0baa3;border-radius:12px;padding:clamp(14px,4vw,24px);margin:1.2em 0 0;color:var(--ink);min-width:0}
+.story .pov-heading{font-family:var(--script);font-size:1.35em;font-weight:600;line-height:1.2;text-align:center;color:#79573c;margin:0 0 .85em;padding-bottom:.55em;border-bottom:1px solid #c5ae99}
+.story .leo-pov .scene{color:#94765d}
+/* Unnamed supporting speakers use neutral cream. */
+.story .bubble.dad,.story .bubble.owner{margin-right:auto;margin-left:5px;background:#f5ead8;color:#513a2b;border:1px solid #d9c7b0;border-bottom-left-radius:3px}
+.story .bubble.dad:after,.story .bubble.owner:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.story .bubble.dad.message:after,.story .bubble.owner.message:after{display:none}
