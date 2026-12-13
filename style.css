@@ -20,7 +20,7 @@
 @media(prefers-reduced-motion:reduce){.polaroid{animation:none!important}}
 
 /* Two independently loaded personal-use fonts. No font binaries are distributed. */
-:root{--narration:'Simple Handmade Reader','Patrick Hand',var(--hand);--dialogue:'Please Write Me A Song Reader','Handlee',var(--hand)}
+:root{--narration:'Simple Handmade Reader','Patrick Hand',var(--hand);--dialogue:'A Antara Distance','Please Write Me A Song Reader','Handlee',var(--hand)}
 .story{font-family:var(--narration);font-weight:400;line-height:1.55}
 .story .bubble{font-family:var(--dialogue);font-weight:400;line-height:1.36}
 .story .bubble.message{font-family:var(--dialogue);font-style:normal}
@@ -50,3 +50,6 @@
 .story .bubble.dad,.story .bubble.owner{margin-right:auto;margin-left:5px;background:#f5ead8;color:#513a2b;border:1px solid #d9c7b0;border-bottom-left-radius:3px}
 .story .bubble.dad:after,.story .bubble.owner:after{left:-6px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 .story .bubble.dad.message:after,.story .bubble.owner.message:after{display:none}
+
+/* Dialogue font: Antara Distance by wepfont. Retain previous font as fallback. */
+@font-face{font-family:'A Antara Distance';src:local('a Antara Distance'),url('https://fontria.com/fonts/script/a-antara-distance.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
