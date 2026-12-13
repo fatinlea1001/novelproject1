@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9d9c3"><title>Our Memories — To Leo,</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.album-header{margin:14px 0 32px}.album-header .brand{font-size:clamp(43px,11vw,65px)}.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.album-photo{display:block;border:1px solid var(--line);background:var(--paper);padding:8px 8px 10px;border-radius:3px;box-shadow:0 4px 12px #79583918;text-align:center;min-width:0}.album-photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eadbc5}.album-photo span{display:block;font:600 22px/1.15 var(--hand);padding:9px 3px 0;overflow-wrap:anywhere}.album-status{text-align:center;padding:32px 18px;border:1px dashed var(--line);border-radius:5px;background:var(--paper);font-size:15px;line-height:1.6;color:var(--muted)}.album-status:empty{display:none}.album-actions{text-align:center;margin:28px 0;font-size:13px;color:var(--muted)}.album-actions a{text-decoration:underline;text-underline-offset:3px}#viewer{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:12px;width:min(94vw,850px);max-height:94vh;overflow:auto}#viewer::backdrop{background:#17110ddd}#viewer img{display:block;max-width:100%;max-height:75vh;object-fit:contain;margin:auto}#viewer-caption{font:600 24px/1.2 var(--hand);text-align:center;margin:10px 0 0}#close-viewer{display:block;margin:0 0 8px auto;padding:6px 12px;background:none;border:1px solid var(--line);border-radius:4px}.album-photo:hover{border-color:var(--red)}@media(max-width:380px){.album-grid{gap:9px}.album-photo{padding:5px}.album-photo span{font-size:19px}}
+</style>
+</head>
+<body><main>
+<a class="back" href="index.html#home">← Back to our story</a>
+<header class="album-header"><p class="eyebrow">A little collection of moments</p><h1 class="brand">Our Memories</h1><p class="subtitle">Ellie &amp; Leo, in pictures.</p></header>
+<div class="ornament" aria-hidden="true">──── ♡ ────</div>
+<p class="album-status" id="album-status" role="status">Opening the photo album…</p>
+<section class="album-grid" id="album" aria-label="Photo collection"></section>
+<p class="album-actions"><a href="https://github.com/fatinlea1001/novelproject1/upload/main/assets/gallery">Add photos on GitHub</a></p>
+<p class="footer">With love, Ellie.</p>
+</main>
+<dialog id="viewer" aria-label="Enlarged photograph"><button id="close-viewer" type="button">Close ×</button><img id="viewer-image" alt=""><p id="viewer-caption"></p></dialog>
+<script>
+const album=document.getElementById('album'),status=document.getElementById('album-status'),viewer=document.getElementById('viewer'),large=document.getElementById('viewer-image'),caption=document.getElementById('viewer-caption');
+document.getElementById('close-viewer').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+async function loadAlbum(){
+try{
+const res=await fetch('https://api.github.com/repos/fatinlea1001/novelproject1/contents/assets/gallery?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+if(!res.ok)throw new Error('Unable to list gallery');
+const files=await res.json();
+if(!Array.isArray(files))throw new Error('Unexpected response');
+const photos=files.filter(f=>f.type==='file'&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+if(!photos.length){status.textContent='No photographs yet. Your little collection starts here. ♡';return}
+for(const file of photos){
+const src='assets/gallery/'+encodeURIComponent(file.name), title=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+const button=document.createElement('button');button.type='button';button.className='album-photo';button.setAttribute('aria-label','Enlarge '+title);
+const img=document.createElement('img');img.src=src;img.alt=title;img.loading='lazy';img.decoding='async';
+const label=document.createElement('span');label.textContent=title;button.append(img,label);
+button.addEventListener('click',()=>{if(typeof viewer.showModal!=='function'){location.href=src;return}large.src=src;large.alt=title;caption.textContent=title;viewer.showModal()});
+album.append(button);
+}
+status.textContent='';
+}catch(e){status.textContent='The photo album could not load right now. Try refreshing, or open the gallery folder on GitHub.';const a=document.createElement('a');a.href='https://github.com/fatinlea1001/novelproject1/tree/main/assets/gallery';a.textContent=' Open gallery folder.';status.append(a)}
+}
+loadAlbum();
+</script></body></html>
